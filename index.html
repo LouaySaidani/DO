@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance AI | Ultimate Decision Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="glow-overlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">💎</div>
+                <div class="brand-text">
+                    <h1>AIGravity</h1>
+                    <span>Insurance Engine v3</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span>Analyse SHAP</span>
+                </div>
+                <div class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span>Profils Clients</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-badge online">
+                    <span class="status-dot"></span>
+                    Moteur IA Actif
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2>Analyse de Recommandation</h2>
+                    <p>Moteur prédictif basé sur LightGBM & SHAP</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-display">22 Février 2026</div>
+                    <div class="avatar-ring">👤</div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Section Formulaire (Input) -->
+                <section class="section-input">
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <h3>🔍 Profil de l'Assuré</h3>
+                            <p>Information complète pour une précision maximale</p>
+                        </div>
+
+                        <form id="predictionForm" class="custom-form">
+                            <div class="form-group-row">
+                                <div class="input-field">
+                                    <label>Âge de l'assuré</label>
+                                    <input type="number" name="Age" value="38" required>
+                                </div>
+                                <div class="input-field">
+                                    <label>Revenu Annuel ($)</label>
+                                    <input type="number" name="Estimated_Annual_Income" value="72000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group-row">
+                                <div class="input-field">
+                                    <label>Adultes au foyer</label>
+                                    <input type="number" name="Adult_Dependents" value="1">
+                                </div>
+                                <div class="input-field">
+                                    <label>Enfants mineurs</label>
+                                    <input type="number" name="Child_Dependents" value="2">
+                                </div>
+                            </div>
+
+                            <div class="form-group-row">
+                                <div class="input-field">
+                                    <label>Nombre de Véhicules</label>
+                                    <input type="number" name="Vehicles_on_Policy" value="1">
+                                </div>
+                                <div class="input-field">
+                                    <label>Historique Sinistres</label>
+                                    <input type="number" name="Previous_Claims_Filed" value="0">
+                                </div>
+                            </div>
+
+                            <div class="form-group-full">
+                                <div class="input-field">
+                                    <label>Statut Professionnel</label>
+                                    <select name="Employment_Status">
+                                        <option value="Employed">Salarié (Full-time)</option>
+                                        <option value="Self-Employed">Entrepreneur / Indépendant</option>
+                                        <option value="Retired">Retraité</option>
+                                        <option value="Unemployed">En recherche d'emploi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group-full">
+                                <div class="input-field">
+                                    <label>Mode d'Acquisition</label>
+                                    <select name="Acquisition_Channel">
+                                        <option value="Online">Plateforme Web Directe</option>
+                                        <option value="Broker">Courtier Partenaire</option>
+                                        <option value="Direct">Agence Physique</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Hidden technical fields -->
+                            <input type="hidden" name="Infant_Dependents" value="0">
+                            <input type="hidden" name="Policy_Cancelled_Post_Purchase" value="0">
+                            <input type="hidden" name="Custom_Riders_Requested" value="1">
+                            <input type="hidden" name="Underwriting_Processing_Days" value="5">
+                            <input type="hidden" name="Days_Since_Quote" value="2">
+                            <input type="hidden" name="Previous_Policy_Duration_Months" value="24">
+
+                            <button type="submit" id="predictBtn" class="premium-btn">
+                                <span class="btn-content">
+                                    <span class="btn-icon">⚡</span>
+                                    <span class="btn-text">Lancer la Prédiction</span>
+                                </span>
+                                <div class="loader"></div>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Section Résultat (Output) -->
+                <section class="section-output">
+                    <div id="welcomePlaceholder" class="card empty-state-card">
+                        <div class="ai-visual">
+                            <div class="orbit"></div>
+                            <div class="core">🤖</div>
+                        </div>
+                        <h3>IA Prête pour l'Analyse</h3>
+                        <p>Configurez le profil et lancez le moteur pour découvrir la recommandation optimisée.</p>
+                    </div>
+
+                    <div id="resultDashboard" class="dashboard-results hidden-ui">
+                        <div class="top-highlight-row">
+                            <div class="card recommendation-card highlight-glow">
+                                <div class="card-meta">
+                                    <span class="badge" id="confidenceBadge">98% Match</span>
+                                    <span class="badge-alt">Calculé par SHAP</span>
+                                </div>
+                                <div class="bundle-identity">
+                                    <div class="bundle-icon-frame" id="resIcon">🚗</div>
+                                    <div class="bundle-details">
+                                        <h2 id="resName">--</h2>
+                                        <p id="resDesc">--</p>
+                                    </div>
+                                </div>
+                                <div class="ai-insight-panel">
+                                    <div class="insight-header">✨ ANALYSE DE L'IA</div>
+                                    <p id="resInsight">Chargement de l'intelligence...</p>
+                                </div>
+                            </div>
+
+                            <div class="card risk-score-card">
+                                <h4>Niveau de Risque</h4>
+                                <div class="risk-indicator">
+                                    <div class="risk-circle">
+                                        <span id="resRisk">0</span>
+                                    </div>
+                                    <label>Complexité Profil</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card explain-card">
+                            <div class="card-title-group">
+                                <h3>📊 Facteurs de Décision (SHAP)</h3>
+                                <p>Impact relatif des variables sur le choix final</p>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="shapChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
